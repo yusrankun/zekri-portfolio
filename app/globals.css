@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; background: #080b12; color: #e5e7eb; font-family: Arial, Helvetica, sans-serif; }
+::selection { background: rgba(56,189,248,.28); color: white; }
+a { color: inherit; text-decoration: none; }
+.container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.grid-bg { background-image: linear-gradient(rgba(148,163,184,.055) 1px, transparent 1px), linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom,black,transparent 90%); }
+.gradient-text { background: linear-gradient(100deg,#f8fafc 5%,#7dd3fc 55%,#a78bfa 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.panel { background: linear-gradient(145deg,rgba(17,24,39,.88),rgba(10,15,26,.92)); border: 1px solid rgba(148,163,184,.15); }
+.tag { border: 1px solid rgba(125,211,252,.22); background: rgba(14,165,233,.08); color: #bae6fd; }
+.section-label { color: #7dd3fc; letter-spacing: .18em; text-transform: uppercase; font-size: 11px; font-weight: 700; }
+@media (max-width: 640px) { .container { width: min(100% - 32px, 1120px); } }

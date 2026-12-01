@@ -1,0 +1,9 @@
+Folder PATH listing for volume Data Zekri
+Volume serial number is B4B0-FE50
+E:\ZEKRI-PORTFOLIO\APP
+    globals.css
+    layout.tsx
+    page.tsx
+    
+No subfolders exist 
+
