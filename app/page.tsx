@@ -23,40 +23,119 @@ const experiences = [
     company:
       "MindFlow Technology · Assigned via PT Dalligent Solusi Indonesia",
     date: "Mar 2026 — Sep 2026",
-    points: [
-      "Contributed to autonomous-driving AI development through annotation and validation of computer-vision and LiDAR point-cloud datasets.",
-      "Performed 2D traffic-sign annotation, LiDAR point-cloud segmentation, and 3D object detection annotation for parking-related scenarios.",
-      "Selected as a Quality Assurance (QA) Reviewer and maintained 85%–100% annotation accuracy across annotation, validation, and QA cycles.",
+    overview:
+      "Supported autonomous-driving AI development by annotating and validating visual and LiDAR data. Worked across 2D traffic-sign labeling, 3D point-cloud tasks, and quality review to help maintain consistent dataset annotations.",
+    responsibilities: [
+      {
+        title: "2D Traffic Sign Annotation",
+        description:
+          "Identified and labeled traffic signs in image data using bounding boxes, following project-specific class definitions and annotation guidelines.",
+      },
+      {
+        title: "LiDAR Point-Cloud Annotation",
+        description:
+          "Worked with 3D point-cloud data to identify and segment objects, including objects affected by occlusion and challenging scene conditions.",
+      },
+      {
+        title: "3D Object Detection",
+        description:
+          "Annotated 3D objects for parking-related autonomous-driving scenarios, applying the required object classes and spatial labeling workflow.",
+      },
+      {
+        title: "Quality Assurance & Rework",
+        description:
+          "Selected as a QA Reviewer to inspect annotation outputs, identify labeling issues, and perform validation and rework in accordance with project standards.",
+      },
     ],
+    highlight:
+      "Maintained 85%–100% annotation accuracy across annotation, validation, and QA cycles.",
+    tools: ["2D Bounding Boxes", "LiDAR Point Clouds", "3D Object Detection", "Annotation QA"],
   },
   {
     role: "IT Helpdesk & Operator (Core Banking Operations Engineer)",
     company: "Fortress Digital Services (PT Sarana Pactindo)",
     date: "Aug 2025 — Feb 2026",
-    points: [
-      "Executed Close of Business (COB) and End of Day (EOD) operations across 20+ client banking environments using Temenos T24 and IBM AS400.",
-      "Performed TAFJ and TAFC backup, restore, and validation procedures.",
-      "Monitored batch processing and conducted first-level troubleshooting to support critical banking operations.",
+    overview:
+      "Supported daily core banking operations by executing scheduled Close of Business (COB) and End of Day (EOD) activities across more than 20 client banking environments. The role focused on operational monitoring, backup procedures, validation, and first-level troubleshooting.",
+    responsibilities: [
+      {
+        title: "COB/EOD Operations",
+        description:
+          "Executed scheduled Close of Business and End of Day procedures across client banking environments, working with Temenos T24 and IBM AS400 systems.",
+      },
+      {
+        title: "Backup, Restore & Validation",
+        description:
+          "Performed TAFJ and TAFC backup and restore procedures, followed by validation checks in accordance with operational runbooks.",
+      },
+      {
+        title: "Batch & System Monitoring",
+        description:
+          "Monitored batch-processing progress and system activities during operational windows, checking execution status and escalating issues when required.",
+      },
+      {
+        title: "First-Level Troubleshooting",
+        description:
+          "Investigated operational errors and performed initial troubleshooting to support the continuity of critical banking processes.",
+      },
     ],
+    highlight:
+      "Supported COB/EOD operations across 20+ client banking environments.",
+    tools: ["Temenos T24", "IBM AS400", "TAFJ", "TAFC", "Linux / RHEL"],
   },
   {
     role: "Data Analyst Intern",
     company: "PT Maribelajar Indonesia Cerdas · MSIB Program",
     date: "Aug 2022 — Dec 2022",
-    points: [
-      "Conducted exploratory data analysis, data cleaning, preprocessing, and feature engineering.",
-      "Developed interactive Power BI dashboards for sales, revenue, profit, and KPI monitoring.",
-      "Developed and evaluated a recommendation system using Azure Machine Learning and Azure SQL Database.",
+    overview:
+      "Worked on data analytics and machine-learning activities, preparing datasets for analysis, building business intelligence dashboards, and contributing to a recommendation-system project.",
+    responsibilities: [
+      {
+        title: "Exploratory Data Analysis & Preparation",
+        description:
+          "Conducted exploratory data analysis to understand dataset characteristics, then performed data cleaning, preprocessing, and feature engineering to prepare data for downstream analysis.",
+      },
+      {
+        title: "Business Intelligence Dashboard",
+        description:
+          "Developed interactive Power BI dashboards to present sales, revenue, profit, and key performance indicators in a format that supports business monitoring.",
+      },
+      {
+        title: "Recommendation System",
+        description:
+          "Contributed to the development and evaluation of a recommendation system using Azure Machine Learning and Azure SQL Database.",
+      },
     ],
+    highlight:
+      "Delivered analytical dashboards and contributed to a cloud-based recommendation-system workflow.",
+    tools: ["Python", "Power BI", "Azure Machine Learning", "Azure SQL Database", "SQL"],
   },
   {
     role: "Information Systems Laboratory Assistant & Head Assistant",
     company: "Gunadarma University",
     date: "Sep 2021 — Sep 2023",
-    points: [
-      "Delivered C, C++, and MySQL laboratory sessions and prepared practical exercises and assessments for students.",
-      "Promoted to Head Assistant, coordinating three laboratory assistants and supporting laboratory operations and reporting.",
+    overview:
+      "Supported university laboratory learning activities by guiding students through programming and database practical sessions. Later took on the Head Assistant role, coordinating assistant activities and supporting laboratory operations.",
+    responsibilities: [
+      {
+        title: "Programming & Database Instruction",
+        description:
+          "Delivered practical laboratory sessions covering C, C++, and MySQL, helping students understand programming concepts and database fundamentals through hands-on exercises.",
+      },
+      {
+        title: "Learning Materials & Assessment",
+        description:
+          "Prepared practical exercises and assessment materials, and supported students while they completed laboratory assignments.",
+      },
+      {
+        title: "Team Coordination",
+        description:
+          "Promoted to Head Assistant and coordinated three laboratory assistants while supporting laboratory administration, operations, and reporting.",
+      },
     ],
+    highlight:
+      "Promoted to Head Assistant with coordination responsibilities for a team of three assistants.",
+    tools: ["C", "C++", "MySQL", "Teaching Assistance", "Team Coordination"],
   },
 ];
 
@@ -406,32 +485,75 @@ export default function Home() {
           </h2>
 
           <div className="mt-10 grid gap-5">
-            {experiences.map((e) => (
+            {experiences.map((e, index) => (
               <article
                 key={e.role}
-                className="panel rounded-2xl p-6 md:p-8"
+                className="panel overflow-hidden rounded-2xl p-6 md:p-8"
               >
-                <div className="flex flex-col justify-between gap-2 md:flex-row md:items-start">
-                  <div>
-                    <p className="text-lg font-semibold text-white">
+                <div className="flex flex-col justify-between gap-3 md:flex-row md:items-start">
+                  <div className="min-w-0">
+                    <div className="mb-3 flex items-center gap-3">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-300/20 bg-sky-300/10 text-xs font-bold text-sky-300">
+                        0{index + 1}
+                      </span>
+                      <span className="section-label">Professional Experience</span>
+                    </div>
+                    <h3 className="text-lg font-semibold text-white md:text-xl">
                       {e.role}
-                    </p>
-                    <p className="mt-1 text-sm text-sky-300">{e.company}</p>
+                    </h3>
+                    <p className="mt-2 text-sm text-sky-300">{e.company}</p>
                   </div>
 
-                  <span className="whitespace-nowrap text-xs text-slate-500">
+                  <span className="whitespace-nowrap rounded-full border border-white/10 bg-white/[.03] px-3 py-1.5 text-xs text-slate-400">
                     {e.date}
                   </span>
                 </div>
 
-                <ul className="mt-5 grid gap-2 text-sm leading-7 text-slate-400">
-                  {e.points.map((p) => (
-                    <li key={p} className="flex gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
-                      {p}
-                    </li>
+                <p className="mt-5 max-w-4xl text-sm leading-7 text-slate-400">
+                  {e.overview}
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {e.tools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="rounded-full border border-white/10 bg-white/[.025] px-3 py-1 text-[11px] text-slate-400"
+                    >
+                      {tool}
+                    </span>
                   ))}
-                </ul>
+                </div>
+
+                <details className="group mt-6 border-t border-white/10 pt-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-sky-300 outline-none transition hover:text-sky-200 [&::-webkit-details-marker]:hidden">
+                    <span>View responsibilities & details</span>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-sky-300/20 text-lg leading-none transition group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+
+                  <div className="mt-6 grid gap-5 md:grid-cols-2">
+                    {e.responsibilities.map((item) => (
+                      <div key={item.title} className="rounded-xl border border-white/[.07] bg-black/10 p-4">
+                        <h4 className="text-sm font-semibold text-white">
+                          {item.title}
+                        </h4>
+                        <p className="mt-2 text-sm leading-7 text-slate-400">
+                          {item.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-5 rounded-xl border border-sky-300/15 bg-sky-300/[.045] p-4">
+                    <p className="text-[10px] font-bold uppercase tracking-[.16em] text-sky-300">
+                      Highlight
+                    </p>
+                    <p className="mt-2 text-sm leading-7 text-slate-300">
+                      {e.highlight}
+                    </p>
+                  </div>
+                </details>
               </article>
             ))}
           </div>
